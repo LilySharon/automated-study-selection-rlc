@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automated Study Selection Using Representation Learning and Clustering</title>
+  <meta name="description" content="Results showcase for: Automated Study Selection Using Representation Learning and Clustering" />
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --panel: #111318;
+      --ink: #e8eaed;
+      --muted: #9aa0a6;
+      --acc: #7dd3fc;
+      --acc2: #a7f3d0;
+      --border: #22242b;
+      --badge-bg: #1f2937;
+      --shadow: 0 10px 20px rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.15);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --acc: #0284c7;
+        --acc2: #059669;
+        --border: #e2e8f0;
+        --badge-bg: #eef2ff;
+        --shadow: 0 10px 20px rgba(2,6,23,.08), 0 2px 6px rgba(2,6,23,.06);
+      }
+    }
+    html,body{ height:100%; }
+    body{
+      margin:0; background: var(--bg); color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    .container{ max-width: 1100px; margin: 0 auto; padding: 24px; }
+    header{
+      position: sticky; top:0; z-index: 10; backdrop-filter: blur(6px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .title{
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      margin: 10px 0 6px;
+      letter-spacing: 0.2px;
+    }
+    .subtitle{ color: var(--muted); margin: 0 0 8px; }
+    .actions{
+      display:flex; gap:8px; flex-wrap: wrap; margin: 10px 0 14px;
+    }
+    button, .chip{
+      border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+      padding: 10px 14px; border-radius: 999px; cursor: pointer; box-shadow: var(--shadow);
+      transition: transform .06s ease, background .2s ease;
+    }
+    button:hover{ transform: translateY(-1px); }
+    main{ display:grid; gap: 24px; grid-template-columns: 1fr; }
+    .card{
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+    }
+    h2{ font-size: clamp(20px, 2.6vw, 28px); margin: 0 0 12px; }
+    h3{ font-size: clamp(18px, 2.2vw, 22px); margin: 0 0 10px; }
+    p{ margin: 8px 0; }
+    details{ border: 1px dashed var(--border); border-radius: 14px; padding: 14px; }
+    details[open]{ background: color-mix(in oklab, var(--panel) 88%, transparent); }
+    summary{ cursor: pointer; font-weight: 600; }
+    .badges{ display:flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge{
+      background: var(--badge-bg); color: var(--ink); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 999px; font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+    .badge .hint{ color: var(--muted); font-weight: 500; margin-left: 6px; }
+    .grid{ display:grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 900px){ .grid{ grid-template-columns: 1fr 1fr; } }
+    table{ width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    caption{ text-align: left; caption-side: top; font-weight: 700; padding: 8px 4px 12px; }
+    th, td{ padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th{ position: sticky; top: 0; background: color-mix(in oklab, var(--panel) 92%, transparent); z-index: 1; }
+    tbody tr:hover{ background: color-mix(in oklab, var(--panel) 85%, transparent); }
+    .note{ color: var(--muted); font-size: 0.95rem; }
+    .kicker{ text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; font-size: .8rem; }
+    .accent{ color: var(--acc); }
+    .accent2{ color: var(--acc2); }
+    footer{ margin: 30px 0 10px; color: var(--muted); font-size: .95rem; }
+    .pill{ display:inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+    .section-head{ display:flex; align-items: baseline; justify-content: space-between; gap:12px; flex-wrap:wrap; }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="kicker">Results Showcase</div>
+      <h1 class="title">Automated Study Selection Using Representation Learning and Clustering</h1>
+      <p class="subtitle">Evaluating BERTopic for automating study selection in Systematic Literature Reviews (SLRs)</p>
+      <div class="actions">
+        <button onclick="window.print()" aria-label="Print or save as PDF">🖨️ Print / Save PDF</button>
+        <button id="copyBtn" aria-label="Copy page HTML">📋 Copy HTML</button>
+        <button id="themeBtn" aria-label="Toggle theme">🌓 Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <!-- Abstract & Key Results -->
+      <section class="card" aria-labelledby="abs-title">
+        <div class="section-head">
+          <h2 id="abs-title">Abstract</h2>
+          <span class="pill">Study: 32 datasets</span>
+        </div>
+        <details>
+          <summary>Show full abstract</summary>
+          <p>
+            Systematic Literature Reviews (SLRs) are essential for synthesizing information from multiple studies to inform policy and decision-making. While alternative review methods and automated tools have emerged, efficiently identifying relevant studies remains a significant challenge. Recent advancements in Artificial Intelligence (AI), particularly Large Language Models (LLMs), offer promising solutions. One promising technique is clustering search results based on semantic similarity using representation learning.
+          </p>
+          <p>
+            This study evaluates BERTopic, a sequential pipeline integrating representation learning, dimensionality reduction, and clustering, to automate study selection. Our analysis of 32 datasets reveals a statistically significant inverse relationship between noise cluster size and recall performance: smaller noise clusters correlate with higher recall (95%–100%). Furthermore, 17 datasets achieved 100% recall with just one cluster. Including the noise cluster, often discarded in standard HDBSCAN practices, increased the number of datasets achieving ≥95% recall to 30.
+          </p>
+          <p>
+            Both Mixed Linear Regression and Bayesian multilevel models confirm the pipeline's effectiveness, with 75% (24/32) of datasets achieving 100% recall and 94% (30/32) achieving ≥95% recall with two clusters. As for reduction in screening time, 11 datasets achieved a ≥50% Reduction in Screening Effort (RSE) with ≥95% recall. BERTopic's use of a class-based TF-IDF (c-TF-IDF) is crucial for generating semantically coherent topic representations, thereby enhancing cluster quality and improving the precision of study retrieval. These findings demonstrate BERTopic's strong potential to significantly advance the automation of study selection in SLRs.
+          </p>
+        </details>
+        <div class="badges" aria-label="Key results">
+          <span class="badge">17 datasets<span class="hint"> 100% recall with 1 cluster</span></span>
+          <span class="badge">30 / 32<span class="hint"> ≥95% recall incl. noise</span></span>
+          <span class="badge">24 / 32<span class="hint"> 100% recall (2 clusters)</span></span>
+          <span class="badge">11 datasets<span class="hint"> ≥50% RSE @ ≥95% recall</span></span>
+          <span class="badge">Inverse relation<span class="hint"> noise size ↘ recall ↗</span></span>
+          <span class="badge">c‑TF‑IDF<span class="hint"> coherent topic reps</span></span>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="card" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div class="grid" role="group" aria-label="Results tables">
+          <figure>
+            <figcaption class="sr-only">Table 1. Recall Performance with and without Noise Cluster at different Cluster levels</figcaption>
+            <table aria-describedby="t1-cap">
+              <caption id="t1-cap">Table 1. Recall Performance with and without Noise Cluster at different cluster levels.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Recall Threshold</th>
+                  <th scope="col">Cluster Count</th>
+                  <th scope="col">Datasets (Excluding Noise Cluster)</th>
+                  <th scope="col">Datasets (Including Noise Cluster)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>100%</td>
+                  <td>1</td>
+                  <td>17</td>
+                  <td>17</td>
+                </tr>
+                <tr>
+                  <td>≥95%</td>
+                  <td>1</td>
+                  <td>20</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <td>100%</td>
+                  <td>2</td>
+                  <td>21</td>
+                  <td>24</td>
+                </tr>
+                <tr>
+                  <td>≥95%</td>
+                  <td>2</td>
+                  <td>22</td>
+                  <td>30</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">Including the noise cluster improves ≥95% recall at 2 clusters from 22 to 30 datasets.</p>
+          </figure>
+
+          <figure>
+            <figcaption class="sr-only">Table 2. Datasets by RSE Range (with ≥95% Recall)</figcaption>
+            <table aria-describedby="t2-cap">
+              <caption id="t2-cap">Table 2. Datasets by RSE Range (with ≥95% Recall)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">RSE Range (%)</th>
+                  <th scope="col">Number of Datasets</th>
+                  <th scope="col">Datasets (examples)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>25–50%</td>
+                  <td>21</td>
+                  <td>Bos_2018, leenaars_2019, chou_2003, menon_2022</td>
+                </tr>
+                <tr>
+                  <td>50–75%</td>
+                  <td>11</td>
+                  <td>sr_sai_review_broad, hall_2012, radjenovic_2013, wahono_2015</td>
+                </tr>
+                <tr>
+                  <td>&gt;75%</td>
+                  <td>4</td>
+                  <td>welling_2021, sr_sai_dextraction, sr_sai_roba, sr_sai_sear</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">RSE = Reduction in Screening Effort. Counts shown only for datasets achieving ≥95% recall.</p>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Discussion & Future Work -->
+      <section class="card" aria-labelledby="disc-title">
+        <h2 id="disc-title">Discussion &amp; Future Work</h2>
+        <p>
+          This pipeline, implemented using the BERTopic package, yielded promising results. Its effectiveness can be largely attributed to the structured, multi-step framework that BERTopic offers – particularly its ability to handle the inherent class imbalance present in SLR datasets. In a typical SLR screening task, the dataset consists of only two classes: relevant and irrelevant studies. This extreme imbalance has long been recognized as a significant challenge for traditional machine learning approaches used in automated study selection tools. In contrast, clustering breaks the dataset into multiple groups based on document similarity, which can then be interpreted or merged based on their thematic coherence. This implicitly mitigates the binary imbalance by operating in an unsupervised space as offered by BERTopic’s multi-step approach.
+        </p>
+        <p>
+          BERTopic’s first three steps – embedding, dimensionality reduction, and clustering – appear to be highly effective at addressing the class imbalance challenge inherent in SLR datasets. As discussed earlier, 75% (24 out of 32) of datasets achieved 100% recall, and 94% (30 out of 32) reached a recall of at least 95%. Additionally, several datasets achieved high Reduction in Screening Effort (RSE) scores, with some reducing the need to manually screen 50% to 75% of the records retrieved from the initial search – indicating substantial efficiency gains.
+        </p>
+        <h3>Future Work</h3>
+        <ul>
+          <li>Deeper analysis of the noise cluster’s composition and its role in boosting recall.</li>
+          <li>Benchmarking against alternative topic-modeling pipelines and modern LLM rerankers.</li>
+          <li>Exploring semi-supervised labeling to speed topic interpretation and merging.</li>
+          <li>Evaluating domain transferability across corpora and search strategies.</li>
+        </ul>
+      </section>
+
+      <!-- Contributions -->
+      <section class="card" aria-labelledby="cont-title">
+        <h2 id="cont-title">Contributions</h2>
+        <p>
+          This study evaluates a state-of-the-art pipeline for automating study selection by integrating representation learning, dimensionality reduction, and clustering techniques. A key challenge for traditional machine learning approaches in systematic literature reviews (SLRs) is the inherent class imbalance of their datasets. A core contribution of this research is the demonstration that a topic modeling approach, leveraging the BERTopic pipeline, effectively addresses this issue by generating topics from clustered data. Our analysis further shows that, contrary to conventional best practices for HDBSCAN, the noise cluster cannot be discarded in the context of clustering SLR datasets without a significant loss of relevant information. Finally, our findings confirm the practical utility of this approach by showing its potential to substantially reduce manual screening effort and time.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Automated Study Selection Using Representation Learning and Clustering • Results Showcase</p>
+    </footer>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy full HTML
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        const html = '<!DOCTYPE html>' + document.documentElement.outerHTML;
+        await navigator.clipboard.writeText(html);
+        const btn = document.getElementById('copyBtn');
+        const original = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(()=> btn.textContent = original, 1200);
+      } catch (e) {
+        alert('Copy failed. Your browser may block clipboard access.');
+      }
+    });
+
+    // Simple theme toggle by inverting preferred scheme
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const light = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#f8fafc';
+      if (light){
+        document.documentElement.style.setProperty('--bg', '#0b0c10');
+        document.documentElement.style.setProperty('--panel', '#111318');
+        document.documentElement.style.setProperty('--ink', '#e8eaed');
+        document.documentElement.style.setProperty('--muted', '#9aa0a6');
+        document.documentElement.style.setProperty('--acc', '#7dd3fc');
+        document.documentElement.style.setProperty('--acc2', '#a7f3d0');
+        document.documentElement.style.setProperty('--border', '#22242b');
+        document.documentElement.style.setProperty('--badge-bg', '#1f2937');
+      } else {
+        document.documentElement.style.setProperty('--bg', '#f8fafc');
+        document.documentElement.style.setProperty('--panel', '#ffffff');
+        document.documentElement.style.setProperty('--ink', '#0f172a');
+        document.documentElement.style.setProperty('--muted', '#475569');
+        document.documentElement.style.setProperty('--acc', '#0284c7');
+        document.documentElement.style.setProperty('--acc2', '#059669');
+        document.documentElement.style.setProperty('--border', '#e2e8f0');
+        document.documentElement.style.setProperty('--badge-bg', '#eef2ff');
+      }
+    });
+  </script>
+</body>
+</html>
